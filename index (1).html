@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow — State-Driven To-Do Manager</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div>
+        <h1>TaskFlow</h1>
+        <p class="subtitle">State-driven task manager with localStorage persistence &amp; event delegation</p>
+      </div>
+      <button id="toggle-inspector" class="btn btn-secondary" type="button">
+        State Inspector
+      </button>
+    </header>
+
+    <main class="main-grid">
+      <section class="todo-card">
+        <!-- Create Form -->
+        <form id="todo-form" class="todo-form" novalidate>
+          <input
+            id="todo-input"
+            type="text"
+            placeholder="What needs to be done?"
+            autocomplete="off"
+            aria-label="New task title"
+          />
+          <select id="priority-select" aria-label="Task priority">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+          <button type="submit" class="btn btn-primary">Add Task</button>
+        </form>
+        <p id="form-error" class="error-msg" role="alert" aria-live="polite"></p>
+
+        <!-- Search & Filter Controls -->
+        <div class="controls-bar">
+          <div class="filter-group" id="filter-buttons" role="tablist" aria-label="Filter tasks">
+            <button type="button" class="filter-btn active" data-filter="all">All</button>
+            <button type="button" class="filter-btn" data-filter="active">Active</button>
+            <button type="button" class="filter-btn" data-filter="completed">Completed</button>
+          </div>
+          <input
+            id="search-input"
+            type="search"
+            placeholder="Search tasks..."
+            aria-label="Search tasks"
+          />
+        </div>
+
+        <!-- Dynamic Task List (Delegated Event Target) -->
+        <ul id="task-list" class="task-list" aria-live="polite"></ul>
+
+        <!-- Footer Summary & Bulk Actions -->
+        <footer class="todo-footer">
+          <span id="items-left">0 items left</span>
+          <button id="clear-completed" type="button" class="btn btn-ghost">
+            Clear Completed
+          </button>
+        </footer>
+      </section>
+
+      <!-- Live State & Storage Inspector -->
+      <aside id="inspector-panel" class="inspector-card hidden">
+        <h2>Live State &amp; Storage</h2>
+        <div class="inspector-block">
+          <h3>In-Memory State</h3>
+          <pre id="state-preview">{}</pre>
+        </div>
+        <div class="inspector-block">
+          <h3>window.localStorage (<span id="storage-bytes">0 B</span>)</h3>
+          <pre id="storage-preview">[]</pre>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
